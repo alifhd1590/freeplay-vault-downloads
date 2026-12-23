@@ -1,0 +1,15 @@
+{
+  "name": "Freeplay",
+  "short_name": "Freeplay",
+  "description": "Free and open-source games and programs, checked and explained.",
+  "start_url": "https://freeplayfp.blogspot.com/?utm_source=homescreen",
+  "scope": "https://freeplayfp.blogspot.com/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#01875f",
+  "icons": [
+    { "src": "https://raw.githubusercontent.com/alifhd1590/freeplay-vault-downloads/554f6323ab9e99f04eed8a7614b396bb1443ad40/images/site/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "https://raw.githubusercontent.com/alifhd1590/freeplay-vault-downloads/554f6323ab9e99f04eed8a7614b396bb1443ad40/images/site/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "https://raw.githubusercontent.com/alifhd1590/freeplay-vault-downloads/554f6323ab9e99f04eed8a7614b396bb1443ad40/images/site/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
