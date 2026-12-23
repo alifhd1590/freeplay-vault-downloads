@@ -10,7 +10,13 @@ One release per game, not one release for the whole store.
 - Asset: the build itself - installer or `.exe` for Windows, `.apk` for Android, `.zip` for a web or desktop bundle
 - Release notes: short description, version, size and platform, so the listing page has honest facts to show
 
-Images live in the `images/` folder on `main`, not in releases.
+Images live in the `images/` folder on `main`, not in releases. Three layouts, one per kind of image:
+
+- `images/<file-name>` - a one-off image that belongs to no single post or game
+- `images/blog/<post-slug>/<file-name>` - a blog post's images, kept together under that post's slug
+- `images/games/<game-slug>/<file-name>` - a listing's images, under the same slug the release tag starts with
+
+Blog images are 1280px wide JPEG, 16:9 for a lead image, and between 100 and 300 KB. Send a PNG and it gets converted; do not upload the 2 MB original.
 
 ## Install button URL
 
@@ -50,6 +56,19 @@ Fallback, straight from GitHub (five-minute cache, no third party involved):
 
 ```
 https://raw.githubusercontent.com/alifhd1590/freeplay-vault-downloads/main/images/<file-name>
+```
+
+For a post's own images the path gains the post folder, and nothing else changes:
+
+```
+https://cdn.jsdelivr.net/gh/alifhd1590/freeplay-vault-downloads@main/images/blog/<post-slug>/<file-name>
+https://raw.githubusercontent.com/alifhd1590/freeplay-vault-downloads/main/images/blog/<post-slug>/<file-name>
+```
+
+A real one:
+
+```
+https://cdn.jsdelivr.net/gh/alifhd1590/freeplay-vault-downloads@main/images/blog/dukovany-nuclear-power-plant-clears-eu/dukovany-nuclear-power-plant-clears-eu.jpg
 ```
 
 Both return `image/png` (or the file's own type) with `access-control-allow-origin: *`, so they work in an `<img>` tag and as `og:image`. Neither sets `content-disposition: attachment`, which release assets do - that is why images are not published as release assets.
