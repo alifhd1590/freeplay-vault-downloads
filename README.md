@@ -1,6 +1,6 @@
-# Freeplay Vault - downloads
+# Freeplay Vault - downloads and images
 
-Public download host for the games listed on Freeplay Vault. No account is needed to download.
+Public host for the games listed on Freeplay Vault, and for the images used in the blog's posts. No account is needed to download or view anything here.
 
 ## How it is organised
 
@@ -9,6 +9,8 @@ One release per game, not one release for the whole store.
 - Tag: `<game-slug>-v<version>`, for example `sky-runner-v1.0.0`
 - Asset: the build itself - installer or `.exe` for Windows, `.apk` for Android, `.zip` for a web or desktop bundle
 - Release notes: short description, version, size and platform, so the listing page has honest facts to show
+
+Images live in the `images/` folder on `main`, not in releases.
 
 ## Install button URL
 
@@ -33,6 +35,30 @@ The URL names one tag, so it always serves exactly that build. When a game ships
 The listing page asks GitHub's public API whether the tag exists and whether that file is in it, and only shows the install button when both are there. If the repository answers and the build is absent - no such tag, or that file not in the release - the button is replaced with a plain "not available yet" message. If the check itself fails (visitor offline, server error, rate limit), the button stays up, because a failed lookup is not proof that the build is missing.
 
 That check is unauthenticated, so it runs against **60 requests an hour per visitor IP**, not a shared quota for the store. Every visitor has their own allowance. Do not add caching, a proxy or a token to "save" requests: there is nothing to save, and caching an answer past a release change is exactly what would make the check wrong.
+
+## Blog images
+
+Files in `images/` are served straight from the repository. Two URLs work for every file; they point at the same bytes.
+
+Primary, through jsDelivr's CDN (no bandwidth limit, seven-day browser cache):
+
+```
+https://cdn.jsdelivr.net/gh/alifhd1590/freeplay-vault-downloads@main/images/<file-name>
+```
+
+Fallback, straight from GitHub (five-minute cache, no third party involved):
+
+```
+https://raw.githubusercontent.com/alifhd1590/freeplay-vault-downloads/main/images/<file-name>
+```
+
+Both return `image/png` (or the file's own type) with `access-control-allow-origin: *`, so they work in an `<img>` tag and as `og:image`. Neither sets `content-disposition: attachment`, which release assets do - that is why images are not published as release assets.
+
+Rules of thumb:
+
+- **Never reuse a file name for different content.** jsDelivr caches a path for up to 12 hours on a branch ref, so a replaced file can serve stale. Every image gets a unique name; that is why the uploads carry a hash.
+- **Keep each image well under 20 MB.** jsDelivr refuses single files over 20 MB, and Git warns above 50 MiB and blocks above 100 MiB.
+- **Keep the repository small.** GitHub recommends under 1 GB. At 2 MB an image and two images a day, that is about 1.6 GB a year - enough to blow the budget. Images display at page width, so about 150-300 KB (1280px wide, JPEG or WebP) is the right size to upload; the 2.2 MB original of the first image compresses to 136 KB at 1280px JPEG and 96 KB as WebP.
 
 ## Size limits and how to upload
 
