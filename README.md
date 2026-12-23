@@ -10,11 +10,12 @@ One release per game, not one release for the whole store.
 - Asset: the build itself - installer or `.exe` for Windows, `.apk` for Android, `.zip` for a web or desktop bundle
 - Release notes: short description, version, size and platform, so the listing page has honest facts to show
 
-Images live in the `images/` folder on `main`, not in releases. Three layouts, one per kind of image:
+Images live in the `images/` folder on `main`, not in releases. Four layouts, one per kind of image:
 
 - `images/<file-name>` - a one-off image that belongs to no single post or game
 - `images/blog/<post-slug>/<file-name>` - a blog post's images, kept together under that post's slug
 - `images/games/<game-slug>/<file-name>` - a listing's images, under the same slug the release tag starts with
+- `images/store/<name>.jpg` - storefront card images, one per app, named by the app's slug in lowercase with hyphens (`vlc-media-player.jpg`). The store page points at these by name, so renaming or moving one breaks that card with no error anywhere - the card just comes up blank.
 
 Blog images are 1280px wide JPEG, 16:9 for a lead image, and between 100 and 300 KB. Send a PNG and it gets converted; do not upload the 2 MB original.
 
