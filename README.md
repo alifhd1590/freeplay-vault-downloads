@@ -28,6 +28,12 @@ That link starts the download straight away: no page in between, no GitHub accou
 
 The URL names one tag, so it always serves exactly that build. When a game ships an update, you create a new tag and the listing's install URL has to move to it. Skip that step and the button keeps serving last month's build without any error - the download just quietly works on the old file. GitHub's `/releases/latest/download/<file>` shortcut does not solve this: it points at the newest release in the whole repository, not per game.
 
+### How the store checks a build before showing the button
+
+The listing page asks GitHub's public API whether the tag exists and whether that file is in it, and only shows the install button when both are there. If the repository answers and the build is absent - no such tag, or that file not in the release - the button is replaced with a plain "not available yet" message. If the check itself fails (visitor offline, server error, rate limit), the button stays up, because a failed lookup is not proof that the build is missing.
+
+That check is unauthenticated, so it runs against **60 requests an hour per visitor IP**, not a shared quota for the store. Every visitor has their own allowance. Do not add caching, a proxy or a token to "save" requests: there is nothing to save, and caching an answer past a release change is exactly what would make the check wrong.
+
 ## Size limits and how to upload
 
 - Each asset file must be under 2 GiB. There is no limit on the total size of a release, and no bandwidth limit.
