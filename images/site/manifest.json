@@ -2,8 +2,8 @@
   "name": "FP Freeplay",
   "short_name": "Freeplay",
   "description": "Free Apps. Games. Software. Discover More. Honest reviews of free Android apps, PC games and Windows software, with safe download links from official developers.",
-  "start_url": "/",
-  "scope": "/",
+  "start_url": "https://freeplayfp.blogspot.com/",
+  "scope": "https://freeplayfp.blogspot.com/",
   "display": "standalone",
   "background_color": "#080f1a",
   "theme_color": "#080f1a",
@@ -15,10 +15,16 @@
       "purpose": "any"
     },
     {
-      "src": "https://cdn.jsdelivr.net/gh/alifhd1590/freeplay-vault-downloads@main/images/site/icon-180.png",
-      "sizes": "180x180",
+      "src": "https://cdn.jsdelivr.net/gh/alifhd1590/freeplay-vault-downloads@main/images/site/icon-512.png",
+      "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "https://cdn.jsdelivr.net/gh/alifhd1590/freeplay-vault-downloads@main/images/site/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
